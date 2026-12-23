@@ -6,15 +6,35 @@ on: [push]
 jobs: 
    check_format: 
      runs-on: ubuntu-latest 
-     name: check Terraform files are formatted correctly 
+     name: Check Terraform files are formatted correctly 
      steps: 
      - name: Checkout 
        uses: actions/checkout@v4
 
-     - name: terraform fmt 
-       uses: dflook/terraform-fmt-check@v2
-       with: 
-         path: . 
+     - name: Setup Terraform
+       uses: hashicorp/setup-terraform@v4
+
+     - name: Check code's format 
+       run: terraform fmt -check 
+
+   check_validation:
+     runs-on: ubuntu-latest 
+     name: Validate Terraform Configuration 
+     steps: 
+     - name: Checkout 
+       uses: actions/checkout@v4 
+
+     - name: Setup Terraform
+       uses: hashicorp/setup-terraform@v4
+
+     - name: Initialise dependencies
+       run: terraform init -backend=false 
+
+     - name: Check whether configuration is valid 
+       run: terraform validate 
+        
+
+
 
 
      

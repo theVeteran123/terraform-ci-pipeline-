@@ -1,5 +1,5 @@
 
-
+# For the purpose of this project, I did not include the values 
 variable "ami_id" {
     description = "EC2 AMI ID"
     type = string 
