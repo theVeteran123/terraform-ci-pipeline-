@@ -13,6 +13,9 @@ jobs:
 
      - name: Setup Terraform
        uses: hashicorp/setup-terraform@v4
+       with: 
+         terraform_wrapper: false 
+         # Disable the Terraform wrapper to prevent exit code 2 from being incorrectly treated as success during formatting checks.
 
      - name: Check code's format 
        run: terraform fmt -check 
