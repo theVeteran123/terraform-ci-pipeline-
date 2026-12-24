@@ -1,9 +1,9 @@
 
 
 resource "aws_instance" "bound_to_fail" {
-  ami = var.ami_id 
-  instance_type = var.instance_type
-  subnet_id = aws_subnet.main.id 
+  ami                    = var.ami_id
+  instance_type          = var.instance_type
+  subnet_id              = aws_subnet.main.id
   vpc_security_group_ids = [aws_security_group.allow_all_traffic_ipv4.id]
 
   tags = {
@@ -12,13 +12,13 @@ resource "aws_instance" "bound_to_fail" {
 }
 
 resource "aws_vpc" "main" {
-# For the purpose of this project, I "forgot" the "c" in "block".
-  cidr_blok = var.vpc_cidr
+  # For the purpose of this project, I "forgot" the "c" in "block".
+  cidr_block = var.vpc_cidr
 }
 
 resource "aws_subnet" "main" {
-# For the purpose of this project, the indentation of "vpc_id" is incorrect. 
-vpc_id     = aws_vpc.main.id
+  # For the purpose of this project, the indentation of "vpc_id" is incorrect. 
+  vpc_id     = aws_vpc.main.id
   cidr_block = var.subnet_cidr
 
   tags = {
@@ -35,7 +35,7 @@ resource "aws_internet_gateway" "gw" {
 }
 
 resource "aws_route_table" "public_endpoint" {
-  vpc_id = aws_vpc.main.id 
+  vpc_id = aws_vpc.main.id
 
   route {
     cidr_block = var.gateway_cidr
@@ -63,7 +63,7 @@ resource "aws_security_group" "allow_all_traffic_ipv4" {
 resource "aws_vpc_security_group_ingress_rule" "allow_all_ipv4" {
   security_group_id = aws_security_group.allow_all_traffic_ipv4.id
   cidr_ipv4         = aws_vpc.main.cidr_block
-  ip_protocol       = "-1" 
+  ip_protocol       = "-1"
 }
 
 # For the purpose of this project, the value for "ip_protocol" is incorrect.  
